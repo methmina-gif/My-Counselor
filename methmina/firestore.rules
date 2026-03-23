@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Temporary rules for the current app flow.
+    // This app stores and checks credentials directly in Firestore
+    // without Firebase Authentication, so public access is required
+    // for signup/login to work as implemented.
+    match /users/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /patients/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /doctors/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /prescriptions/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /medications/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /reports/{document=**} {
+      allow read, write: if true;
+    }
+
+    match /reportRequests/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
